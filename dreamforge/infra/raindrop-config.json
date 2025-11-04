@@ -1,0 +1,95 @@
+{
+  "name": "chronosynaptic-dreamforge",
+  "version": "0.1.0",
+  "description": "Autonomous dreaming agent for surreal micro-product invention",
+
+  "smartmemory": {
+    "enabled": true,
+    "buckets": [
+      {
+        "name": "dreamforge_artifacts",
+        "description": "Dream hallucination traces and generated artifacts",
+        "schema": {
+          "trace_id": "string",
+          "cycle": "integer",
+          "text": "string",
+          "embedding": "vector[1536]",
+          "novelty_score": "float",
+          "mood": "json",
+          "constraints": "json"
+        },
+        "vector_index": {
+          "field": "embedding",
+          "metric": "cosine",
+          "dimensions": 1536
+        }
+      },
+      {
+        "name": "dreamforge_interfaces",
+        "description": "Crystallized blueprints and product specs",
+        "schema": {
+          "blueprint_id": "string",
+          "trace_id": "string",
+          "title": "string",
+          "price": "float",
+          "metadata": "json"
+        }
+      },
+      {
+        "name": "dreamforge_stories",
+        "description": "Marketing narratives and dream narrations",
+        "schema": {
+          "blueprint_id": "string",
+          "narration_text": "string",
+          "voice_url": "string",
+          "viral_score": "float"
+        }
+      },
+      {
+        "name": "dreamforge_pricing_experiments",
+        "description": "Price point experiments and conversion data",
+        "schema": {
+          "blueprint_id": "string",
+          "price_variant": "float",
+          "conversion_rate": "float",
+          "impressions": "integer"
+        }
+      }
+    ]
+  },
+
+  "smartsql": {
+    "enabled": true,
+    "database": "dreamforge_experiments",
+    "tables": [
+      {
+        "name": "experiments",
+        "schema": "server/db.py"
+      },
+      {
+        "name": "conversions",
+        "schema": "server/db.py"
+      },
+      {
+        "name": "dream_timeline",
+        "schema": "server/db.py"
+      }
+    ],
+    "smart_inference": {
+      "enabled": true,
+      "default_model": "text-embedding-3-small"
+    }
+  },
+
+  "mcp_server": {
+    "command": "python",
+    "args": ["server/main.py"],
+    "env": {
+      "VULTR_API_KEY": "${VULTR_API_KEY}",
+      "VULTR_INFERENCE_ENDPOINT": "${VULTR_INFERENCE_ENDPOINT}",
+      "NETLIFY_SITE_ID": "${NETLIFY_SITE_ID}",
+      "STRIPE_SECRET_KEY": "${STRIPE_SECRET_KEY}",
+      "ELEVENLABS_API_KEY": "${ELEVENLABS_API_KEY}"
+    }
+  }
+}

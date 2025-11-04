@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} | Chronosynaptic Dreamforge</title>
+    <meta name="description" content="{{ tagline }}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tagline {
+            font-size: 24px;
+            color: #4a5568;
+            margin-bottom: 32px;
+            font-weight: 300;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 500px;
+            height: 300px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 16px;
+            margin: 32px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            {% if hero_image %}
+            background-image: url('data:image/png;base64,{{ hero_image }}');
+            background-size: cover;
+            background-position: center;
+            {% endif %}
+        }
+
+        .description {
+            font-size: 18px;
+            color: #2d3748;
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        .feature {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 24px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .feature strong {
+            color: #667eea;
+        }
+
+        .price {
+            font-size: 64px;
+            font-weight: 800;
+            color: #2d3748;
+            margin: 32px 0 16px;
+        }
+
+        .price span {
+            font-size: 32px;
+            color: #718096;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 18px 48px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            margin: 16px 0;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+
+        .footer {
+            margin-top: 48px;
+            padding-top: 32px;
+            border-top: 2px solid #e2e8f0;
+            font-size: 14px;
+            color: #718096;
+        }
+
+        .dreamforge-credit {
+            margin-top: 16px;
+            font-style: italic;
+            color: #a0aec0;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 24px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            .tagline {
+                font-size: 18px;
+            }
+
+            .price {
+                font-size: 48px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="badge">🌀 Dream-Forged Product</div>
+
+        <h1>{{ title }}</h1>
+        <p class="tagline">{{ tagline }}</p>
+
+        <div class="hero-image">
+            {% if not hero_image %}
+            🎨
+            {% endif %}
+        </div>
+
+        <p class="description">{{ description }}</p>
+
+        <div class="feature">
+            <strong>✨ Key Feature:</strong> {{ key_feature }}
+        </div>
+
+        <div class="price">
+            <span>$</span>{{ price }}
+        </div>
+
+        <a href="{{ checkout_url }}" class="cta-button">
+            Get It Now
+        </a>
+
+        <div class="footer">
+            <p><strong>Note:</strong> This is a test product. Checkout is in test mode only.</p>
+            <p class="dreamforge-credit">
+                ✨ Manifested by Chronosynaptic Dreamforge<br>
+                An autonomous dreaming agent
+            </p>
+        </div>
+    </div>
+</body>
+</html>

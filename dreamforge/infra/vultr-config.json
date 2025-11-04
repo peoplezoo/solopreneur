@@ -1,0 +1,40 @@
+{
+  "api_key": "${VULTR_API_KEY}",
+  "inference_endpoint": "https://api.vultr.com/v2/inference",
+
+  "models": {
+    "embedding": {
+      "model_id": "text-embedding-3-small",
+      "dimensions": 1536,
+      "max_input_tokens": 8192
+    },
+    "text_generation": {
+      "model_id": "llama-3.1-70b",
+      "max_tokens": 4096,
+      "default_params": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "frequency_penalty": 0.2,
+        "presence_penalty": 0.1
+      }
+    },
+    "image_generation": {
+      "model_id": "stable-diffusion-xl",
+      "width": 1024,
+      "height": 1024,
+      "steps": 30,
+      "guidance_scale": 7.5
+    }
+  },
+
+  "rate_limits": {
+    "requests_per_minute": 60,
+    "concurrent_requests": 10
+  },
+
+  "retry": {
+    "max_attempts": 3,
+    "backoff_base": 2,
+    "backoff_max": 30
+  }
+}
